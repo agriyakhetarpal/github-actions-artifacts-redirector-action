@@ -49,10 +49,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      # make sure to update these to their latest released versions
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install pytest pytest-html
@@ -61,8 +62,7 @@ jobs:
       # use `upload-artifact@v7` or later with `archive: false` for a
       # browser-viewable single file. The `if: always()` check ensures
       # the report is uploaded even when tests fail.
-      is uploaded even when tests fail
-      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           path: test-report.html
@@ -98,7 +98,8 @@ jobs:
       statuses: write
       actions: read
     steps:
-      - uses: agriyakhetarpal/github-actions-artifacts-redirector-action@683d25ace2cb0aefe8e6719c39c2ac7f3d22dd8c # v1.0.0
+      # make sure to update to the latest released version
+      - uses: agriyakhetarpal/github-actions-artifacts-redirector-action@3514efb6f242bd9c0a28ea93564c19a2ad7367d2 # v1.0.2
         id: redirect
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
