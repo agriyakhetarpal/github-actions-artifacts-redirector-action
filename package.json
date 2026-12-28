@@ -1,6 +1,6 @@
 {
   "name": "github-actions-artifacts-redirector-action",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "description": "Create a GitHub commit status with a direct link to a GitHub Actions artifact",
   "type": "module",
   "main": "index.js",
