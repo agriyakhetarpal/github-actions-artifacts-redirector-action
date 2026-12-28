@@ -1,8 +1,18 @@
 # github-actions-artifacts-redirector-action
 
+> [!NOTE]
+> At the time of writing (15th December 2026), GitHub provides functionality for [pull request artifacts](https://docs.github.com/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request) in public preview, which adds an "Artifacts" tab to PRs to facilitate publishing of Markdown and HTML reports, among other interactive artifacts. If that covers what you need, you probably don't need this action!
+>
+> This action might still be useful for you, because:
+>
+> - it also handles PDFs, images, and other formats that can be opened in a browser, but are not supported by PR artifacts yet (to the best of my knowledge)
+> - it works on commits outside PRs
+>
+> I'll continue to maintain this action as long as it remains useful; if you have ideas for improvement or encounter any issues, please feel free to open an issue!
+
 This is a GitHub Action to add a GitHub CI job status link directly to a GitHub Actions artifact.
 
-When a build workflow uploads an artifact, this action will create a named entry in the checks list for a pull request, and in a corresponding commit, whose **Details** link opens the artifact directly in your browser. This is possible to the new [`upload-artifact@v7`](https://github.com/actions/upload-artifact/releases/tag/v7.0.0) release and its `archive: false` input, with which single-file artifacts (HTML docs previews, coverage reports, images) can be rendered directly without downloading an archive and extracting it.
+When a build workflow uploads an artifact, this action will create a named entry in the checks list for a pull request, and in a corresponding commit, whose **Details** link opens the artifact directly in your browser. This is possible thanks to the [`upload-artifact@v7`](https://github.com/actions/upload-artifact/releases/tag/v7.0.0) release and its `archive: false` input, with which single-file artifacts (HTML docs previews, coverage reports, images) can be rendered directly without downloading an archive and extracting it.
 
 ## Security note
 
@@ -142,7 +152,7 @@ For a visual example, here are a few screenshots of what the above configuration
 
 - The `workflow_run` trigger fires for the **default branch**'s version of the redirector workflow, even when the build workflow is triggered by a PR from a fork.
 
-- You should include all three `types: [requested, in_progress, completed]` if you want to get the live pending, success/failure status progression in the checks UI. If you only use `completed`, the check appear only after the build is done and passed.
+- You should include all three `types: [requested, in_progress, completed]` if you want to get the live pending, success/failure status progression in the checks UI. If you only use `completed`, the check appears only after the build is done.
 
 - The `statuses: write` permission is required to call `createCommitStatus`. The `actions: read` permission is required to list artifacts for the triggering run.
 
