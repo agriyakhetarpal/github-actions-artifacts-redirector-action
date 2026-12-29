@@ -99,7 +99,7 @@ jobs:
       actions: read
     steps:
       # make sure to update to the latest released version
-      - uses: agriyakhetarpal/github-actions-artifacts-redirector-action@3514efb6f242bd9c0a28ea93564c19a2ad7367d2 # v1.0.2
+      - uses: agriyakhetarpal/github-actions-artifacts-redirector-action@16818ed5b00b8c7e15d800dce4101a4daee2869a # v1.0.3
         id: redirect
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
